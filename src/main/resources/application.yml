@@ -1,0 +1,27 @@
+server:
+  port: 8080
+
+spring:
+  r2dbc:
+    url: r2dbc:mariadb://127.0.0.1:3306/recetasdb
+    username: root
+    password: ""
+    initialization:
+      enabled: true
+  sql:
+    init:
+      schema-locations: classpath:schema.sql
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,mappings
+  endpoint:
+    health:
+      show-details: always
+
+logging:
+  level:
+    org.springframework.data.r2dbc: DEBUG
+    org.mariadb: DEBUG
